@@ -1,0 +1,25 @@
+.statistics-container {
+  max-width: 900px;
+  margin: 40px auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+mat-card {
+  padding: 24px;
+  text-align: center;
+}
+
+h1 {
+  margin-top: 20px;
+  font-size: 3rem;
+  color: #3f51b5;
+}
+
+@media (max-width: 768px) {
+  .statistics-container {
+    grid-template-columns: 1fr;
+  }
+}
