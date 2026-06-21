@@ -2,6 +2,14 @@
 
 Aplicación web desarrollada con Angular 15 y Firebase para la gestión de clientes.
 
+## Demo
+
+https://pinapp-challenge-3a2a3.web.app
+
+## Repositorio
+
+https://github.com/dalilacastillo/pinapp-challenge
+
 ## Funcionalidades
 
 - Login con Firebase Authentication
