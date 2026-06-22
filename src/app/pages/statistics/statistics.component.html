@@ -1,19 +1,65 @@
-<div class="statistics-container">
+<section class="statistics-page">
 
-  <mat-card>
-    <mat-card-title>Promedio de edad</mat-card-title>
+  <div class="statistics-header">
+    <p class="section-label">Análisis de datos</p>
 
-    <mat-card-content>
-      <h1>{{ averageAge | number:'1.1-1' }} años</h1>
-    </mat-card-content>
-  </mat-card>
+    <h1>Estadísticas de clientes</h1>
 
-  <mat-card>
-    <mat-card-title>Desviación estándar</mat-card-title>
+    <p>
+      Resumen calculado en base a las edades de los clientes registrados.
+    </p>
+  </div>
 
-    <mat-card-content>
-      <h1>{{ standardDeviation | number:'1.1-1' }}</h1>
-    </mat-card-content>
-  </mat-card>
+  <div class="statistics-grid">
 
-</div>
+    <mat-card class="stat-card">
+      <span class="stat-label">Clientes registrados</span>
+
+      <strong class="stat-value">
+        {{ totalCustomers }}
+      </strong>
+
+      <span class="stat-description">
+        Total de clientes válidos
+      </span>
+    </mat-card>
+
+    <mat-card class="stat-card primary-card">
+      <span class="stat-label">Promedio de edad</span>
+
+      <strong class="stat-value">
+        {{ averageAge | number:'1.1-1' }}
+      </strong>
+
+      <span class="stat-description">
+        años
+      </span>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <span class="stat-label">Desviación estándar</span>
+
+      <strong class="stat-value">
+        {{ standardDeviation | number:'1.1-1' }}
+      </strong>
+
+      <span class="stat-description">
+        variación entre edades
+      </span>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <span class="stat-label">Rango de edades</span>
+
+      <strong class="stat-value">
+        {{ youngestAge }} - {{ oldestAge }}
+      </strong>
+
+      <span class="stat-description">
+        menor y mayor edad
+      </span>
+    </mat-card>
+
+  </div>
+
+</section>

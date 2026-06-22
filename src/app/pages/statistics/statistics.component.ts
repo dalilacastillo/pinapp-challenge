@@ -8,37 +8,44 @@ import { Customer } from 'src/app/models/customer.model';
   styleUrls: ['./statistics.component.scss']
 })
 export class StatisticsComponent implements OnInit {
-
+  totalCustomers = 0;
   averageAge = 0;
   standardDeviation = 0;
+  youngestAge = 0;
+  oldestAge = 0;
 
   constructor(
     private customerService: CustomerService
   ) {}
 
   ngOnInit(): void {
+    this.customerService.getCustomers().subscribe((customers: Customer[]) => {
+      const ages = customers
+        .map(customer => Number(customer.age))
+        .filter(age => Number.isFinite(age) && age > 0 && age <= 120);
 
-    this.customerService.getCustomers()
-      .subscribe((customers: Customer[]) => {
+      if (!ages.length) {
+        this.totalCustomers = 0;
+        this.averageAge = 0;
+        this.standardDeviation = 0;
+        this.youngestAge = 0;
+        this.oldestAge = 0;
+        return;
+      }
 
-        if (!customers.length) {
-          return;
-        }
+      this.totalCustomers = ages.length;
 
-        const ages = customers.map(customer => customer.age);
+      const sum = ages.reduce((total, age) => total + age, 0);
 
-        this.averageAge =
-          ages.reduce((sum, age) => sum + age, 0) / ages.length;
+      this.averageAge = sum / ages.length;
 
-        const variance =
-          ages.reduce(
-            (sum, age) =>
-              sum + Math.pow(age - this.averageAge, 2),
-            0
-          ) / ages.length;
+      const variance = ages.reduce((total, age) => {
+        return total + Math.pow(age - this.averageAge, 2);
+      }, 0) / ages.length;
 
-        this.standardDeviation = Math.sqrt(variance);
-      });
-
+      this.standardDeviation = Math.sqrt(variance);
+      this.youngestAge = Math.min(...ages);
+      this.oldestAge = Math.max(...ages);
+    });
   }
 }

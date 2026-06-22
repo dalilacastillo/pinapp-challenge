@@ -5,4 +5,6 @@ export interface Customer {
   age: number;
   birthDate: string;
   createdAt?: Date;
+  updatedAt?: any;
+  updatedBy?: string;
 }

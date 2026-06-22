@@ -1,12 +1,28 @@
 <mat-toolbar color="primary" class="navbar">
-  <span class="brand">PinApp Challenge</span>
+
+  <a class="brand" routerLink="/customers">
+    <img src="assets/pinapp-logo.png" alt="PinApp logo">
+    <span>Portal  de gestión</span>
+  </a>
 
   <span class="spacer"></span>
 
-  <a mat-button routerLink="/customers">Clientes</a>
-  <a mat-button routerLink="/statistics">Estadísticas</a>
+  <div class="nav-actions">
+    <a mat-button routerLink="/customers" routerLinkActive="active-link">
+      Clientes
+    </a>
 
-  <button mat-button type="button" (click)="logout()">
-    Cerrar sesión
-  </button>
+    <a mat-button routerLink="/statistics" routerLinkActive="active-link">
+      Estadísticas
+    </a>
+
+    <span class="user-badge" *ngIf="userName">
+      {{ isAdmin ? 'Admin' : userName }}
+    </span>
+
+    <button mat-icon-button type="button" aria-label="Cerrar sesión" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+
 </mat-toolbar>

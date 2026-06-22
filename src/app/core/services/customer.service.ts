@@ -22,4 +22,22 @@ export class CustomerService {
       createdAt: new Date()
     });
   }
+
+  updateCustomer(customerId: string, customer: Partial<Customer>) {
+  return this.firestore
+    .collection('customers')
+    .doc(customerId)
+    .update({
+      ...customer,
+      updatedAt: new Date()
+    });
+}
+
+deleteCustomer(customerId: string) {
+  return this.firestore
+    .collection('customers')
+    .doc(customerId)
+    .delete();
+}
+
 }

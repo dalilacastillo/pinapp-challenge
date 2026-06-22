@@ -1,12 +1,32 @@
-html, body {
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap');
+
+html,
+body {
   height: 100%;
 }
 
 body {
   margin: 0;
-  font-family: Roboto, Arial, sans-serif;
-  background: #f4f6f8;
-  color: #1f2937;
+  background: #f5f5f5;
+  font-family: 'Jost', Arial, sans-serif;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+.mat-mdc-card,
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-stroked-button,
+.mat-mdc-form-field,
+.mat-mdc-menu-item {
+  font-family: 'Jost', Arial, sans-serif !important;
+}
+
+mat-icon {
+  font-family: 'Material Icons' !important;
 }
 
 mat-card {

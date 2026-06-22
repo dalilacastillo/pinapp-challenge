@@ -1,25 +1,51 @@
-<section class="login-container">
-  <mat-card>
-    <mat-card-title>Iniciar sesión</mat-card-title>
+<section class="login-page">
+
+  <mat-card class="login-card">
+
+    <div class="login-header">
+      <img src="assets/pinapp-logo.png" alt="PinApp logo" class="login-logo-img">
+
+      <h1>PinApp</h1>
+
+      <p>
+        Ingresá con tu usuario para gestionar clientes y visualizar estadísticas.
+      </p>
+    </div>
 
     <form [formGroup]="loginForm" (ngSubmit)="login()" class="login-form">
+
       <mat-form-field appearance="outline">
         <mat-label>Email</mat-label>
         <input matInput type="email" formControlName="email">
+
+        <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+          El email es obligatorio
+        </mat-error>
+
+        <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+          Ingresá un email válido
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Contraseña</mat-label>
         <input matInput type="password" formControlName="password">
+
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+          La contraseña es obligatoria
+        </mat-error>
       </mat-form-field>
 
       <p class="error-message" *ngIf="errorMessage">
         {{ errorMessage }}
       </p>
 
-      <button mat-raised-button color="primary" type="submit">
+      <button mat-raised-button color="primary" type="submit" class="login-button">
         Ingresar
       </button>
+
     </form>
+
   </mat-card>
+
 </section>
